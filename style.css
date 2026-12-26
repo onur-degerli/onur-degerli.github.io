@@ -1,0 +1,129 @@
+@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --navy:#1b2a4a; --navy-line:#3a4b70; --mist:#c3cde0; --slate:#8fa0bd; --yellow:#f2b705;
+  --paper:#fff; --text:#1b2a4a; --muted:#54617b; --rule:#d5dbe6; --link:#1d4fbf;
+  --side:13.5rem; --gap:3rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:400 1.0625rem/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul,dl,dd,ol{margin:0;padding:0}
+.wrap{max-width:67rem;margin:0 auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* Header */
+.top{background:var(--navy);color:#fff;padding-block:clamp(2.5rem,7vw,5rem) clamp(2.5rem,6vw,4rem)}
+.top a{color:#fff}
+h1{font-size:clamp(3rem,10vw,6.75rem);font-weight:800;line-height:.95;letter-spacing:-.045em}
+.intro{font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.35;max-width:36em;margin-top:1.5rem;text-wrap:pretty}
+.nb{white-space:nowrap}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:1.75rem;list-style:none}
+button{font:inherit;font-weight:600;color:var(--navy);background:var(--yellow);border:0;padding:.5rem 1rem;cursor:pointer}
+button:hover{background:#ffcb2e}
+
+/* Before and after */
+.faster{margin-top:clamp(2.75rem,6vw,4.25rem);padding-top:1.5rem;border-top:1px solid var(--navy-line)}
+.faster h2{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+.faster>p{color:var(--mist);margin-top:.2rem}
+.rows{list-style:none;margin-top:1.5rem;display:grid;gap:1.35rem}
+.rows li{display:grid;grid-template-columns:var(--side) 1fr;gap:.35rem var(--gap);align-items:center}
+.what{line-height:1.3}
+.what b{font-weight:600;display:block}
+.what span{color:var(--mist);font-size:.95rem}
+.bars{display:grid;grid-template-columns:1fr 6.5rem;gap:.3rem 1rem;align-items:center;line-height:1.2;font-variant-numeric:tabular-nums}
+.bar{height:.8rem;background:var(--slate)}
+.bar.after{background:var(--yellow);width:var(--w);animation:shrink 1.1s cubic-bezier(.6,0,.15,1) .35s backwards}
+.t-before{color:var(--mist)}
+.t-after{color:var(--yellow);font-weight:700}
+@keyframes shrink{from{width:100%}}
+
+/* Body sections */
+section.part{padding-top:clamp(3rem,7vw,5rem)}
+.part>h2{font-size:clamp(1.75rem,4vw,2.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.75rem}
+.job,.item{display:grid;grid-template-columns:var(--side) 1fr;gap:.75rem var(--gap);padding-block:2rem;border-top:1px solid var(--rule)}
+.when{color:var(--muted);line-height:1.4}
+.when time,.when .place{display:block}
+h3{font-size:1.35rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.role{font-weight:500;margin-top:.1rem}
+.main>p,.main>ul{max-width:44rem}
+.about{margin-top:.7rem;color:var(--muted)}
+.job ul{margin-top:.9rem;padding-left:1.1rem}
+.job li{margin-top:.5rem;padding-left:.2rem}
+.job li::marker{color:var(--slate)}
+.job li b{font-weight:700}
+.tech{margin-top:1rem;font-size:.95rem;color:var(--muted)}
+.tech b{color:var(--text);font-weight:600}
+.skills{border-bottom:1px solid var(--rule)}
+.skills div{display:grid;grid-template-columns:var(--side) 1fr;gap:.1rem var(--gap);padding-block:.7rem;border-top:1px solid var(--rule)}
+.skills dt{font-weight:600}
+footer{margin-top:clamp(3rem,7vw,5rem);padding-block:2rem 3rem;border-top:1px solid var(--rule)}
+
+/* Menu */
+.bar-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem}
+.site{font-weight:700;font-size:1.15rem;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;list-style:none}
+nav a{display:block;padding:.35rem 0;text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--slate)}
+nav a[aria-current]{border-color:var(--yellow);font-weight:600}
+.top{padding-block:1.25rem clamp(2.5rem,6vw,4rem)}
+.top h1{margin-top:clamp(2.5rem,7vw,4.5rem)}
+.inner h1{font-size:clamp(2.5rem,7vw,4.25rem)}
+.inner .intro{margin-top:1rem}
+.print-only{display:none}
+.actions{margin-top:1.75rem}
+.prose{max-width:44rem}
+.prose p+p{margin-top:1.1rem}
+.prose{font-size:1.15rem}
+.end{height:4rem}
+.topics .item{grid-template-columns:1fr}
+.reach a{font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
+.reach p+p{color:var(--muted);margin-top:.2rem}
+
+@media (max-width:44rem){
+  .rows li,.job,.item,.skills div{grid-template-columns:1fr}
+  .when time,.when .place{display:inline}
+  .when .place::before{content:", "}
+  .bars{grid-template-columns:1fr 5.75rem}
+  nav ul{gap:.25rem 1.25rem}
+}
+@media (prefers-reduced-motion:reduce){.bar.after{animation:none}}
+
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  :root{--side:39mm;--gap:5mm}
+  body{font-size:10pt;line-height:1.4}
+  .wrap{max-width:none;padding:0}
+  .top{background:none;color:var(--text);padding:0}
+  .top a{color:var(--link)}
+  h1{font-size:30pt}
+  .intro{font-size:12pt;margin-top:3mm}
+  .contact{display:flex;margin-top:3mm;gap:1mm 6mm}
+  button,footer,nav,.site,.inner .screen{display:none}
+  .print-only{display:block}
+  .print-name{font-size:30pt;font-weight:800;letter-spacing:-.045em;line-height:1}
+  .top h1{margin-top:0}
+  .inner h1{font-size:30pt}
+  .faster{margin-top:5mm;padding-top:3mm;border-color:var(--rule);break-inside:avoid}
+  .faster h2{font-size:12pt}
+  .faster>p,.what span,.t-before{color:var(--muted)}
+  .t-after{color:var(--text)}
+  .what span{font-size:8.5pt}
+  .rows{margin-top:3mm;gap:2.2mm}
+  .bars{grid-template-columns:1fr 24mm;gap:.6mm 3mm}
+  .bar{height:2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar.after{animation:none}
+  section.part{padding-top:5mm}
+  .part>h2{font-size:16pt;margin-bottom:3mm;break-after:avoid}
+  .job,.item{padding-block:3mm}
+  h3{font-size:11.5pt;break-after:avoid}
+  .role,.about{break-after:avoid}
+  .about,.tech{margin-top:1.5mm}
+  .tech{font-size:9pt;break-inside:avoid}
+  .job ul{margin-top:1.5mm}
+  .job li{margin-top:.8mm;break-inside:avoid}
+  .main>p,.main>ul{max-width:none}
+  .skills div{padding-block:1.4mm;break-inside:avoid}
+  .job,.skills-part,.item{break-inside:avoid}
+}
