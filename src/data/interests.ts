@@ -34,12 +34,6 @@ export const sideProjects: SideProject[] = [
     about: "A Chrome extension that blocks distracting websites to help against procrastination. Fully vibe coded.",
   },
   {
-    name: "Stremio Oscar Movies",
-    url: "https://github.com/onur-degerli/stremio-oscar-movies",
-    lang: "JavaScript",
-    about: "The Oscar nominees of the year, for Stremio.",
-  },
-  {
     name: "AWS CDK Node.js app",
     url: "https://github.com/onur-degerli/aws-cdk-nodejs-app",
     lang: "TypeScript",

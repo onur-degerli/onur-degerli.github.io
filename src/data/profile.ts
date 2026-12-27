@@ -2,7 +2,7 @@ export const profile = {
   name: "Onur Degerli",
   title: "Senior Backend Software Engineer",
   location: "Malmö, Sweden",
-  email: "onurdegerli@gmail.com",
+  email: "onurdegerli [at] gmail.com",
   linkedin: "https://www.linkedin.com/in/onurdegerli/",
   linkedinLabel: "linkedin.com/in/onurdegerli",
   github: "https://github.com/onur-degerli",
