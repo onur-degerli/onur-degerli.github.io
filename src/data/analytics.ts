@@ -1,1 +1,1 @@
-export const gaMeasurementId = "G-BPH29PEVQV";
+export const gaMeasurementId = "G-KQYNR1Z57T";

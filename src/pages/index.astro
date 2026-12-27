@@ -24,6 +24,7 @@ const quickLinks = [
     <p class={styles.summary}>{profile.summary}</p>
     <div class={styles.actions}>
       <Button href="/experience/">View experience</Button>
+      <Button href={profile.cvUrl} variant="outline" target="_blank">Download CV</Button>
       <Button href="/contact/" variant="outline">Get in touch</Button>
     </div>
   </section>

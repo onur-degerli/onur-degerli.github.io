@@ -2,7 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Timeline from "../components/Timeline.astro";
+import Button from "../components/Button.astro";
 import { jobs, education, languages } from "../data/experience";
+import { profile } from "../data/profile";
 import styles from "../styles/experience.module.css";
 
 const description = "Work experience and education of Onur Degerli, senior backend software engineer in Malmö.";
@@ -11,8 +13,12 @@ const description = "Work experience and education of Onur Degerli, senior backe
 <Layout title="Experience" description={description}>
   <PageHeader
     title="Experience"
-    description="Software development since 2008, in e-commerce, logistics, sustainability and healthcare."
-  />
+    description="Versatile, Product-Driven Senior Software Engineer | Backend Engineering | Cloud & DevOps | Software Architecture"
+  >
+    <div class={styles.headerActions}>
+      <Button href={profile.cvUrl} variant="outline" target="_blank">Download CV (PDF)</Button>
+    </div>
+  </PageHeader>
 
   <section class={styles.section}>
     <h2>Where I've worked</h2>

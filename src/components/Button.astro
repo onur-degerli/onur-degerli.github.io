@@ -4,10 +4,16 @@ import styles from "./Button.module.css";
 export interface Props {
   href: string;
   variant?: "solid" | "outline";
+  target?: "_blank";
 }
-const { href, variant = "solid" } = Astro.props;
+const { href, variant = "solid", target } = Astro.props;
 ---
 
-<a href={href} class={`${styles.btn} ${variant === "outline" ? styles.outline : ""}`}>
+<a
+  href={href}
+  class={`${styles.btn} ${variant === "outline" ? styles.outline : ""}`}
+  target={target}
+  rel={target === "_blank" ? "noopener noreferrer" : undefined}
+>
   <slot />
 </a>

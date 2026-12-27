@@ -8,6 +8,7 @@ export const profile = {
   github: "https://github.com/onur-degerli",
   githubLabel: "github.com/onur-degerli",
   site: "https://onurdegerli.dev",
+  cvUrl: "/cv/Onur-Degerli-CV.pdf",
   summary:
     "Versatile senior backend software engineer with 15+ years of experience and a product-driven mindset, designing and delivering solutions across e-commerce, logistics, B2B, dropshipping and sustainability platforms.",
   about: [
