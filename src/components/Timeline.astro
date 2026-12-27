@@ -1,0 +1,51 @@
+---
+import Badge from "./Badge.astro";
+import type { Job } from "../data/experience";
+import styles from "./Timeline.module.css";
+
+export interface Props {
+  jobs: Job[];
+}
+const { jobs } = Astro.props;
+---
+
+<ol class={styles.timeline}>
+  {
+    jobs.map((job, i) => (
+      <li class={styles.item}>
+        <div class={styles.marker}>
+          <span class={styles.dot} />
+          {i < jobs.length - 1 && <span class={styles.line} />}
+        </div>
+        <div class={styles.content}>
+          <div class={styles.meta}>
+            <span class={styles.period}>{job.period}</span>
+            <span class={styles.place}>{job.location}</span>
+          </div>
+          <h3>{job.company}</h3>
+          <p class={styles.role}>{job.role}</p>
+          <p class={styles.about}>{job.about}</p>
+          {job.highlights.length > 0 && (
+            <ul class={styles.highlights}>
+              {job.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          )}
+          {job.bullets.length > 0 && (
+            <ul class={styles.bullets}>
+              {job.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+          <div class={styles.tech}>
+            {job.tech.map((t) => (
+              <Badge>{t}</Badge>
+            ))}
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ol>

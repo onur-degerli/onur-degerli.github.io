@@ -1,0 +1,13 @@
+---
+import styles from "./Button.module.css";
+
+export interface Props {
+  href: string;
+  variant?: "solid" | "outline";
+}
+const { href, variant = "solid" } = Astro.props;
+---
+
+<a href={href} class={`${styles.btn} ${variant === "outline" ? styles.outline : ""}`}>
+  <slot />
+</a>

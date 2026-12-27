@@ -1,0 +1,55 @@
+.section {
+  padding-top: clamp(1rem, 3vw, 1.5rem);
+  margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+}
+.section h2 {
+  font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.eduList {
+  list-style: none;
+}
+.eduItem {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.eduItem:first-child {
+  border-top: none;
+}
+.meta {
+  display: flex;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.place::before {
+  content: "·";
+  margin-right: 0.6rem;
+}
+.eduItem h3 {
+  margin-top: 0.3rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.org {
+  margin-top: 0.1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.about {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  max-width: 44rem;
+}
+
+.languages {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+.languages strong {
+  color: var(--text);
+}

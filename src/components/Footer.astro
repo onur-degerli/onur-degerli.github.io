@@ -1,0 +1,10 @@
+---
+import { profile } from "../data/profile";
+import styles from "./Footer.module.css";
+
+const year = new Date().getFullYear();
+---
+
+<footer class={styles.footer}>
+  <p>© {year} {profile.name}</p>
+</footer>

@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Badge from "../components/Badge.astro";
+import Icon from "../components/Icon.astro";
+import { topics, sideProjects } from "../data/interests";
+import { profile } from "../data/profile";
+import styles from "../styles/interests.module.css";
+
+const description = "Topics Onur Degerli follows and the side projects he builds.";
+---
+
+<Layout title="Interests" description={description}>
+  <PageHeader title="Interests" description="What I like to learn about, and what I build outside work." />
+
+  <section class={styles.section}>
+    <h2>Topics</h2>
+    <div class={styles.topics}>
+      {
+        topics.map((topic) => (
+          <div class={styles.topic}>
+            <h3>{topic.title}</h3>
+            <p>{topic.about}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class={styles.section}>
+    <h2>Side projects</h2>
+    <ul class={styles.projects}>
+      {
+        sideProjects.map((project) => (
+          <li>
+            <a href={project.url} class={styles.project}>
+              <div class={styles.projectHead}>
+                <h3>{project.name}</h3>
+                <Badge>{project.lang}</Badge>
+              </div>
+              <p>{project.about}</p>
+              <span class={styles.projectLink}>
+                View on GitHub <Icon name="arrow-right" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class={styles.more}>
+      There is more on <a href={profile.github}>my GitHub profile</a>.
+    </p>
+  </section>
+</Layout>

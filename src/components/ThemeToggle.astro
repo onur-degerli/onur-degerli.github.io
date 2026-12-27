@@ -1,0 +1,19 @@
+---
+import Icon from "./Icon.astro";
+import styles from "./ThemeToggle.module.css";
+---
+
+<button type="button" class={styles.toggle} id="theme-toggle" aria-label="Toggle dark mode">
+  <Icon name="sun" class={styles.sun} />
+  <Icon name="moon" class={styles.moon} />
+</button>
+
+<script>
+  const button = document.getElementById("theme-toggle");
+  button?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+</script>

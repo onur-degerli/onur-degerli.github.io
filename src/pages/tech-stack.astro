@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Badge from "../components/Badge.astro";
+import { techStack } from "../data/techstack";
+import styles from "../styles/techstack.module.css";
+
+const description = "Languages, frameworks, cloud platforms and tools Onur Degerli uses.";
+---
+
+<Layout title="Tech stack" description={description}>
+  <PageHeader
+    title="Tech stack"
+    description="Technologies I reach for across backend services, cloud infrastructure and data."
+  />
+
+  <section class={styles.groups}>
+    {
+      techStack.map((group) => (
+        <div class={styles.group}>
+          <h2>{group.label}</h2>
+          <div class={styles.badges}>
+            {group.skills.map((skill) => (
+              <Badge>{skill}</Badge>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+</Layout>

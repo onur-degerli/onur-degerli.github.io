@@ -1,0 +1,28 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-raised);
+  color: var(--text);
+  cursor: pointer;
+  padding: 0;
+}
+.toggle:hover {
+  border-color: var(--accent);
+}
+
+.sun,
+.moon {
+  display: none;
+}
+
+:global([data-theme="dark"]) .sun {
+  display: block;
+}
+:global(:root:not([data-theme="dark"])) .moon {
+  display: block;
+}

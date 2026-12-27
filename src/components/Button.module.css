@@ -1,0 +1,32 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--navy);
+}
+.btn:hover {
+  opacity: 0.9;
+  text-decoration: none;
+}
+
+:root[data-theme="dark"] .btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.outline {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--rule);
+}
+.outline:hover {
+  border-color: var(--text);
+  opacity: 1;
+}

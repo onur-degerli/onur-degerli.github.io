@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+import StatCard from "../components/StatCard.astro";
+import { profile } from "../data/profile";
+import { stats } from "../data/stats";
+import styles from "../styles/index.module.css";
+
+const description =
+  "Senior backend software engineer in Malmö, Sweden. 15+ years building distributed, event-driven systems on Google Cloud and AWS.";
+
+const quickLinks = [
+  { href: "/experience/", title: "Experience", about: "Where I've worked and what I shipped, from Prisjakt back to 2008." },
+  { href: "/tech-stack/", title: "Tech stack", about: "Languages, frameworks, cloud platforms and tools I use day to day." },
+  { href: "/interests/", title: "Interests", about: "What I like to learn about, and what I build outside work." },
+  { href: "/contact/", title: "Contact", about: "Email, LinkedIn and GitHub — I'm based in Malmö, Sweden." },
+];
+---
+
+<Layout title={profile.name} description={description}>
+  <section class={styles.hero}>
+    <h1>{profile.name}</h1>
+    <p class={styles.role}>{profile.title}</p>
+    <p class={styles.summary}>{profile.summary}</p>
+    <div class={styles.actions}>
+      <Button href="/experience/">View experience</Button>
+      <Button href="/contact/" variant="outline">Get in touch</Button>
+    </div>
+  </section>
+
+  <section class={styles.stats}>
+    {stats.map((stat) => <StatCard value={stat.value} label={stat.label} />)}
+  </section>
+
+  <section class={styles.about}>
+    <h2>About me</h2>
+    <div class={styles.prose}>
+      {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class={styles.links}>
+    <h2>Find out more</h2>
+    <div class={styles.linkGrid}>
+      {
+        quickLinks.map((link) => (
+          <a href={link.href} class={styles.linkCard}>
+            <h3>{link.title}</h3>
+            <p>{link.about}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

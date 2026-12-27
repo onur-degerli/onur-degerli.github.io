@@ -1,0 +1,79 @@
+.section {
+  margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+}
+.section h2 {
+  font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.topics {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 40rem) {
+  .topics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.topic {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+.topic h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.topic p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.projects {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.projects li {
+  border-bottom: 1px solid var(--rule);
+}
+.project {
+  display: block;
+  padding-block: 1.5rem;
+  text-decoration: none;
+  color: var(--text);
+}
+.projectHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.projectHead h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.project p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  max-width: 40rem;
+}
+.projectLink {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--link);
+}
+.project:hover .projectLink {
+  text-decoration: underline;
+}
+
+.more {
+  margin-top: 1.25rem;
+  color: var(--muted);
+}

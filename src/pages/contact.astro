@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Icon from "../components/Icon.astro";
+import { profile } from "../data/profile";
+import styles from "../styles/contact.module.css";
+
+const description = "How to contact Onur Degerli by email, LinkedIn or GitHub.";
+
+const channels = [
+  {
+    icon: "mail" as const,
+    label: "Email",
+    href: `mailto:${profile.email}`,
+    text: profile.email,
+    hint: "English, Swedish, or Turkish",
+  },
+  {
+    icon: "linkedin" as const,
+    label: "LinkedIn",
+    href: profile.linkedin,
+    text: profile.linkedinLabel,
+    hint: "Work history and messages",
+  },
+  {
+    icon: "github" as const,
+    label: "GitHub",
+    href: profile.github,
+    text: profile.githubLabel,
+    hint: "Code and side projects",
+  },
+];
+---
+
+<Layout title="Contact" description={description}>
+  <PageHeader title="Contact" description="Send me an email or find me on LinkedIn. I am based in Malmö, Sweden." />
+
+  <section class={styles.channels}>
+    {
+      channels.map((channel) => (
+        <a href={channel.href} class={styles.channel}>
+          <span class={styles.icon}>
+            <Icon name={channel.icon} />
+          </span>
+          <span class={styles.text}>
+            <span class={styles.label}>{channel.label}</span>
+            <span class={styles.value}>{channel.text}</span>
+            <span class={styles.hint}>{channel.hint}</span>
+          </span>
+        </a>
+      ))
+    }
+  </section>
+</Layout>

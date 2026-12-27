@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Timeline from "../components/Timeline.astro";
+import { jobs, education, languages } from "../data/experience";
+import styles from "../styles/experience.module.css";
+
+const description = "Work experience and education of Onur Degerli, senior backend software engineer in Malmö.";
+---
+
+<Layout title="Experience" description={description}>
+  <PageHeader
+    title="Experience"
+    description="Software development since 2008, in e-commerce, logistics, sustainability and healthcare."
+  />
+
+  <section class={styles.section}>
+    <h2>Where I've worked</h2>
+    <Timeline jobs={jobs} />
+  </section>
+
+  <section class={styles.section}>
+    <h2>Education and certification</h2>
+    <ul class={styles.eduList}>
+      {
+        education.map((item) => (
+          <li class={styles.eduItem}>
+            <div class={styles.meta}>
+              <span>{item.period}</span>
+              {item.location && <span class={styles.place}>{item.location}</span>}
+            </div>
+            <h3>{item.title}</h3>
+            <p class={styles.org}>{item.org}</p>
+            {item.about && <p class={styles.about}>{item.about}</p>}
+          </li>
+        ))
+      }
+    </ul>
+    <p class={styles.languages}><strong>Languages:</strong> {languages}</p>
+  </section>
+</Layout>

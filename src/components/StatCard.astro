@@ -1,0 +1,14 @@
+---
+import styles from "./StatCard.module.css";
+
+export interface Props {
+  value: string;
+  label: string;
+}
+const { value, label } = Astro.props;
+---
+
+<div class={styles.card}>
+  <p class={styles.value}>{value}</p>
+  <p class={styles.label}>{label}</p>
+</div>

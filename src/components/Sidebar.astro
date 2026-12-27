@@ -1,0 +1,69 @@
+---
+import Icon from "./Icon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { profile } from "../data/profile";
+import styles from "./Sidebar.module.css";
+
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/experience/", label: "Experience" },
+  { href: "/tech-stack/", label: "Tech stack" },
+  { href: "/interests/", label: "Interests" },
+  { href: "/contact/", label: "Contact" },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+
+<input type="checkbox" id="drawer-toggle" class={styles.drawerInput} />
+
+<label for="drawer-toggle" class={styles.backdrop} aria-hidden="true"></label>
+
+<aside class={styles.sidebar} aria-label="Sidebar">
+  <label for="drawer-toggle" class={styles.closeBtn} aria-label="Close menu">
+    <Icon name="close" />
+  </label>
+
+  <a href="/" class={styles.brand}>
+    <span class={styles.avatar}>OD</span>
+    <span class={styles.brandText}>
+      <span class={styles.name}>{profile.name}</span>
+      <span class={styles.role}>{profile.title}</span>
+    </span>
+  </a>
+
+  <nav aria-label="Main" class={styles.nav}>
+    <ul>
+      {
+        navItems.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class={styles.footerRow}>
+    <div class={styles.social}>
+      <a href={`mailto:${profile.email}`} aria-label="Email" title="Email">
+        <Icon name="mail" />
+      </a>
+      <a href={profile.linkedin} aria-label="LinkedIn" title="LinkedIn">
+        <Icon name="linkedin" />
+      </a>
+      <a href={profile.github} aria-label="GitHub" title="GitHub">
+        <Icon name="github" />
+      </a>
+    </div>
+    <ThemeToggle />
+  </div>
+</aside>
+
+<label for="drawer-toggle" class={styles.openBtn} aria-label="Open menu">
+  <Icon name="menu" />
+  <span class={styles.openBtnText}>Menu</span>
+</label>
