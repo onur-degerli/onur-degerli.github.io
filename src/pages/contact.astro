@@ -14,6 +14,7 @@ const channels = [
     href: `mailto:${profile.email}`,
     text: profile.email,
     hint: "English, Swedish, or Turkish",
+    external: false,
   },
   {
     icon: "linkedin" as const,
@@ -21,6 +22,7 @@ const channels = [
     href: profile.linkedin,
     text: profile.linkedinLabel,
     hint: "Work history and messages",
+    external: true,
   },
   {
     icon: "github" as const,
@@ -28,6 +30,7 @@ const channels = [
     href: profile.github,
     text: profile.githubLabel,
     hint: "Code and side projects",
+    external: true,
   },
 ];
 ---
@@ -38,7 +41,12 @@ const channels = [
   <section class={styles.channels}>
     {
       channels.map((channel) => (
-        <a href={channel.href} class={styles.channel}>
+        <a
+          href={channel.href}
+          target={channel.external ? "_blank" : undefined}
+          rel={channel.external ? "noopener noreferrer" : undefined}
+          class={styles.channel}
+        >
           <span class={styles.icon}>
             <Icon name={channel.icon} />
           </span>

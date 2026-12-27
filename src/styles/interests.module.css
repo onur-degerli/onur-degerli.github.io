@@ -61,15 +61,21 @@
   color: var(--muted);
   max-width: 40rem;
 }
-.projectLink {
+.projectLinks {
   margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.projectLink {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   font-weight: 600;
   color: var(--link);
+  text-decoration: none;
 }
-.project:hover .projectLink {
+.projectLink:hover {
   text-decoration: underline;
 }
 

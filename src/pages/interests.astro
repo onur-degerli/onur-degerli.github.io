@@ -33,22 +33,26 @@ const description = "Topics Onur Degerli follows and the side projects he builds
       {
         sideProjects.map((project) => (
           <li>
-            <a href={project.url} class={styles.project}>
+            <div class={styles.project}>
               <div class={styles.projectHead}>
                 <h3>{project.name}</h3>
                 <Badge>{project.lang}</Badge>
               </div>
               <p>{project.about}</p>
-              <span class={styles.projectLink}>
-                View on GitHub <Icon name="arrow-right" />
-              </span>
-            </a>
+              <div class={styles.projectLinks}>
+                {project.links.map((link) => (
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" class={styles.projectLink}>
+                    {link.label} <Icon name="arrow-right" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </li>
         ))
       }
     </ul>
     <p class={styles.more}>
-      There is more on <a href={profile.github}>my GitHub profile</a>.
+      There is more on <a href={profile.github} target="_blank" rel="noopener noreferrer">my GitHub profile</a>.
     </p>
   </section>
 </Layout>

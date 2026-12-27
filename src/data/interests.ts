@@ -19,24 +19,32 @@ export const topics: Topic[] = [
   },
 ];
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface SideProject {
   name: string;
-  url: string;
   lang: string;
   about: string;
+  links: ProjectLink[];
 }
 
 export const sideProjects: SideProject[] = [
   {
     name: "ZenGate",
-    url: "https://github.com/onur-degerli/zengate",
     lang: "JavaScript",
     about: "A Chrome extension that blocks distracting websites to help against procrastination. Fully vibe coded.",
+    links: [
+      { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/zengate/agopjpohlanacobkgkjioiachmjebhpp" },
+      { label: "View on GitHub", url: "https://github.com/onur-degerli/zengate" },
+    ],
   },
   {
     name: "AWS CDK Node.js app",
-    url: "https://github.com/onur-degerli/aws-cdk-nodejs-app",
     lang: "TypeScript",
     about: "An application that runs on AWS with App Runner, API Gateway and GitHub Actions.",
+    links: [{ label: "View on GitHub", url: "https://github.com/onur-degerli/aws-cdk-nodejs-app" }],
   },
 ];
