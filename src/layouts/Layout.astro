@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Sidebar from "../components/Sidebar.astro";
 import Footer from "../components/Footer.astro";
 import { profile } from "../data/profile";
+import { gaMeasurementId } from "../data/analytics";
 import styles from "./Layout.module.css";
 
 export interface Props {
@@ -33,6 +34,19 @@ const fullTitle = title === profile.name ? title : `${title}, ${profile.name}`;
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2a4a'/%3E%3Crect x='6' y='9' width='20' height='5' fill='%238fa0bd'/%3E%3Crect x='6' y='18' width='7' height='5' fill='%23f2b705'/%3E%3C/svg%3E"
     />
     <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    {import.meta.env.PROD && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+        <script is:inline define:vars={{ gaMeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+          gtag("config", gaMeasurementId);
+        </script>
+      </>
+    )}
     <script is:inline>
       (function () {
         var stored = localStorage.getItem("theme");
